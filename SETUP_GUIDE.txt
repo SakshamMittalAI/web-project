@@ -1,0 +1,584 @@
+================================================================================
+REAL ESTATE WEBSITE - SETUP GUIDE & TODO LIST
+================================================================================
+
+This guide will help you set up and customize your real estate website step by step.
+
+================================================================================
+PART 1: INITIAL SETUP TODO LIST
+================================================================================
+
+□ STEP 1: Install Backend Dependencies
+   - Open Command Prompt/Terminal
+   - Navigate to: cd real-estate-website\backend
+   - Run: npm install
+   - Wait for installation to complete
+
+□ STEP 2: Setup Database
+   - Create a MySQL database (local or cloud)
+   - Database name: real_estate_db (or your preferred name)
+   - Open the file: database\schema.sql
+   - Copy all SQL code
+   - Run it in your MySQL database (phpMyAdmin, MySQL Workbench, or command line)
+   - This will create all tables and add sample data
+
+□ STEP 3: Configure Database Connection
+   - Go to: real-estate-website\backend\
+   - Create a file named: .env
+   - Copy the content from: backend\.env.example
+   - Fill in your database details:
+     DB_HOST=localhost (or your cloud database host)
+     DB_USER=root (or your database username)
+     DB_PASSWORD=your_password (your database password)
+     DB_NAME=real_estate_db (your database name)
+     PORT=3000
+
+□ STEP 4: Add Logo File
+   - Go to: real-estate-website\frontend\
+   - Add your logo file named: logo.jpg
+   - Or update logo path in all HTML files
+
+□ STEP 5: Start Backend Server
+   - Open Command Prompt/Terminal
+   - Navigate to: cd real-estate-website\backend
+   - Run: npm start
+   - Server should start on: http://localhost:3000
+   - Keep this terminal window open
+
+□ STEP 6: Test Frontend
+   - Open: real-estate-website\frontend\index.html in your browser
+   - Or use a local server (recommended)
+   - Check if properties load from the API
+
+================================================================================
+PART 2: HOW TO ADD PROPERTIES TO THE DATABASE
+================================================================================
+
+METHOD 1: Using SQL (Recommended for beginners)
+------------------------------------------------
+1. Open your database management tool (phpMyAdmin, MySQL Workbench, etc.)
+2. Go to the "properties" table
+3. Click "Insert" or "Add New Row"
+4. Fill in the following fields:
+
+   - title: "Luxury Apartment in South Delhi"
+   - description: "Beautiful 3 BHK apartment with modern amenities..."
+   - type: "apartment" (or: villa, office, land, bungalow, farmhouse)
+   - status: "sale" (or: "rent")
+   - price: 25000000 (number without commas)
+   - location: "South Delhi"
+   - bedrooms: 3 (number)
+   - bathrooms: 2 (number)
+   - area: 1800 (square feet, number)
+   - image: "https://your-image-url.com/image.jpg" (full URL)
+   - featured: 1 (for featured properties) or 0 (for regular)
+
+5. Click "Save" or "Insert"
+
+EXAMPLE SQL INSERT STATEMENT:
+------------------------------
+INSERT INTO properties (title, description, type, status, price, location, bedrooms, bathrooms, area, image, featured) 
+VALUES 
+('Luxury Apartment in South Delhi', 
+ 'Beautiful 3 BHK apartment with modern amenities in prime location.', 
+ 'apartment', 
+ 'sale', 
+ 25000000, 
+ 'South Delhi', 
+ 3, 
+ 2, 
+ 1800, 
+ 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800', 
+ 1);
+
+METHOD 2: Using Database Management Tool
+-----------------------------------------
+1. Open phpMyAdmin or MySQL Workbench
+2. Select your database
+3. Click on "properties" table
+4. Click "Insert" tab
+5. Fill in all fields manually
+6. Click "Go" to save
+
+================================================================================
+PART 3: HOW TO ADD COMPONENTS TO THE WEBSITE
+================================================================================
+
+COMPONENT 1: Adding a New Property Card
+----------------------------------------
+Properties are automatically loaded from the database. Just add them to the database using Part 2 above.
+
+To manually add a property card in HTML (if needed):
+1. Open: frontend\index.html
+2. Find the section: <div class="properties-grid" id="propertiesGrid">
+3. Add this code before the closing </div>:
+
+   <div class="property-card" onclick="viewProperty(YOUR_PROPERTY_ID)">
+       <div class="property-image" style="background-image: url('IMAGE_URL')">
+           <span class="property-badge">For Sale</span>
+       </div>
+       <div class="property-info">
+           <h3>Property Title</h3>
+           <p class="property-location">📍 Location</p>
+           <p class="property-price">₹25,000,000</p>
+           <div class="property-details">
+               <span>3 Beds</span>
+               <span>2 Baths</span>
+               <span>1800 sq ft</span>
+           </div>
+           <span class="property-type-badge">Apartment</span>
+       </div>
+   </div>
+
+COMPONENT 2: Adding a New Section to Homepage
+----------------------------------------------
+1. Open: frontend\index.html
+2. Find where you want to add the section (before the footer)
+3. Add this template:
+
+   <section class="your-section-name">
+       <div class="container">
+           <div class="section-header">
+               <div class="section-icon">🏛️</div>
+               <h2 class="section-title">Your Section Title</h2>
+               <h3 class="section-subtitle">Your Section Subtitle</h3>
+               <div class="section-divider"></div>
+           </div>
+           <!-- Your content here -->
+       </div>
+   </section>
+
+4. Add CSS styling in: frontend\css\style.css
+
+COMPONENT 3: Adding a New Page
+-------------------------------
+1. Copy an existing page (e.g., about.html)
+2. Rename it (e.g., services.html)
+3. Update the page title in <title> tag
+4. Update the page header section:
+   <section class="page-header">
+       <div class="container">
+           <h1>Your Page Title</h1>
+           <p>Your page description</p>
+       </div>
+   </section>
+5. Add your content in the main section
+6. Update navigation menu in header to include link to new page
+
+COMPONENT 4: Adding a New Testimonial
+--------------------------------------
+1. Open: frontend\index.html
+2. Find: <div class="testimonials-slider" id="testimonialsSlider">
+3. Add this before the closing </div>:
+
+   <div class="testimonial-card">
+       <div class="testimonial-author">
+           <img src="CLIENT_PHOTO_URL" alt="Client Name">
+           <div class="author-info">
+               <strong>Client Name</strong>
+               <span>Client Profession</span>
+           </div>
+       </div>
+       <div class="testimonial-content">
+           <p>"Client testimonial text here..."</p>
+           <div class="testimonial-stars">★★★★★</div>
+       </div>
+   </div>
+
+COMPONENT 5: Adding Social Media Links
+---------------------------------------
+1. Open: frontend\index.html
+2. Find the footer section
+3. Add in footer-section:
+
+   <div class="footer-section">
+       <h3>Follow Us</h3>
+       <ul>
+           <li><a href="FACEBOOK_URL" target="_blank">Facebook</a></li>
+           <li><a href="INSTAGRAM_URL" target="_blank">Instagram</a></li>
+           <li><a href="LINKEDIN_URL" target="_blank">LinkedIn</a></li>
+           <li><a href="YOUTUBE_URL" target="_blank">YouTube</a></li>
+       </ul>
+   </div>
+
+================================================================================
+PART 4: DETAILS TO ADD/CUSTOMIZE
+================================================================================
+
+DETAIL 1: Company Information
+------------------------------
+Files to update:
+- frontend\index.html (hero section, about section)
+- frontend\about.html (entire page)
+- frontend\contact.html (contact details)
+- All footer sections
+
+What to update:
+- Company name: "Aggarwal Buildtech" (replace with your name)
+- Company description
+- Address, phone, email
+- Social media links
+
+DETAIL 2: Property Details (In Database)
+-----------------------------------------
+For each property, add:
+- Title: e.g., "Luxury Apartment in South Delhi"
+- Description: Detailed property description (2-3 paragraphs)
+- Type: apartment, villa, office, land, bungalow, farmhouse
+- Status: sale or rent
+- Price: Number (e.g., 25000000 for ₹25,000,000)
+- Location: Full address or area name
+- Bedrooms: Number (leave NULL for commercial/land)
+- Bathrooms: Number (leave NULL for commercial/land)
+- Area: Square feet (number)
+- Image URL: Full URL to property image
+- Featured: 1 for featured, 0 for regular
+
+DETAIL 3: Location Options in Search
+-------------------------------------
+File: frontend\index.html
+Find: <select id="heroLocation">
+Update: Add all your service locations as options:
+   <option value="location-name">Location Display Name</option>
+
+DETAIL 4: Property Types in Search
+-----------------------------------
+File: frontend\index.html
+Find: <select id="heroType">
+Already includes: apartment, villa, bungalow, farmhouse, office, commercial, land, builder-floors
+Add more if needed
+
+DETAIL 5: Contact Information
+------------------------------
+File: frontend\contact.html
+Update:
+- Office Address
+- Email address
+- Phone number
+- Business hours (if needed)
+
+DETAIL 6: About Page Content
+-----------------------------
+File: frontend\about.html
+Update:
+- Company history
+- Services list
+- Why choose us section
+- Mission/Vision
+
+DETAIL 7: Testimonials
+----------------------
+File: frontend\index.html
+Find: testimonials-slider section
+Update:
+- Client names
+- Client professions
+- Client photos (URLs)
+- Testimonial text
+- Add more testimonials as needed
+
+DETAIL 8: Footer Information
+-----------------------------
+File: All HTML files (footer section)
+Update:
+- Company name
+- Description
+- Contact information
+- Quick links
+- Social media links
+
+================================================================================
+PART 5: CUSTOMIZATION GUIDE
+================================================================================
+
+CHANGE COLORS:
+--------------
+File: frontend\css\style.css
+Find and replace:
+- Primary dark color: #0a0000 (search for it in CSS)
+- Gold accent color: #d7a405 (search for it in CSS)
+- Change to your brand colors
+
+CHANGE FONTS:
+-------------
+File: frontend\css\style.css
+Find: font-family in body
+Update: Change to your preferred font
+Example: 'Arial', sans-serif
+
+CHANGE LOGO:
+------------
+1. Add your logo file to: frontend\logo.jpg
+2. Or update logo path in all HTML files:
+   Find: <img src="logo.jpg"
+   Replace with your logo path
+
+CHANGE HERO IMAGES:
+-------------------
+File: frontend\index.html
+Find: .hero-slide sections
+Update: background-image URLs with your property images
+
+CHANGE BACKGROUND COLORS:
+-------------------------
+File: frontend\css\style.css
+Find sections you want to change:
+- body background-color: #fff (white)
+- Section backgrounds: #f5f5f5 (light gray)
+- Header background: #fff (white)
+- Footer background: #0a0000 (dark)
+
+================================================================================
+PART 6: ADDING NEW FEATURES
+================================================================================
+
+FEATURE 1: Add Image Gallery to Property Detail
+------------------------------------------------
+1. Open: frontend\property-detail.html
+2. Find: property-detail-image
+3. Add multiple images:
+
+   <div class="property-gallery">
+       <div class="gallery-main">
+           <img src="MAIN_IMAGE_URL" id="mainImage">
+       </div>
+       <div class="gallery-thumbnails">
+           <img src="IMAGE1_URL" onclick="changeMainImage('IMAGE1_URL')">
+           <img src="IMAGE2_URL" onclick="changeMainImage('IMAGE2_URL')">
+           <!-- Add more thumbnails -->
+       </div>
+   </div>
+
+4. Add JavaScript function in property-detail.js:
+   function changeMainImage(url) {
+       document.getElementById('mainImage').src = url;
+   }
+
+FEATURE 2: Add Property Comparison
+-----------------------------------
+1. Add "Compare" button to property cards
+2. Store selected properties in localStorage
+3. Create comparison page
+4. Display side-by-side comparison
+
+FEATURE 3: Add Favorites/Wishlist
+----------------------------------
+1. Add heart icon to property cards
+2. Store favorites in localStorage
+3. Create favorites page
+4. Display saved properties
+
+FEATURE 4: Add Advanced Search
+-------------------------------
+1. Add more search fields (price range, area range)
+2. Update backend API to handle advanced filters
+3. Update frontend search form
+4. Add search results page
+
+FEATURE 5: Add Property Map
+----------------------------
+1. Get Google Maps API key
+2. Add map to property detail page
+3. Display property location on map
+4. Add directions button
+
+================================================================================
+PART 7: BACKEND CUSTOMIZATION
+================================================================================
+
+ADD NEW API ENDPOINT:
+---------------------
+File: backend\server.js
+Add new route:
+
+app.get('/api/your-endpoint', async (req, res) => {
+    try {
+        // Your code here
+        const [rows] = await pool.execute('SELECT * FROM your_table');
+        res.json(rows);
+    } catch (error) {
+        console.error('Error:', error);
+        res.status(500).json({ error: 'Failed to fetch data' });
+    }
+});
+
+ADD NEW DATABASE TABLE:
+-----------------------
+1. Create SQL file: database\new_table.sql
+2. Add CREATE TABLE statement
+3. Run in your database
+4. Update backend to use new table
+
+MODIFY DATABASE QUERIES:
+------------------------
+File: backend\server.js
+Find: app.get('/api/properties'
+Update: SQL query to match your needs
+Example: Add more filters, sorting, pagination
+
+================================================================================
+PART 8: DEPLOYMENT CHECKLIST
+================================================================================
+
+□ Update API URL in frontend
+   File: frontend\js\main.js
+   Change: const API_BASE_URL = 'http://localhost:3000/api';
+   To: const API_BASE_URL = 'https://your-domain.com/api';
+
+□ Setup Cloud Database
+   - Create database on cloud (AWS RDS, Google Cloud SQL, Azure)
+   - Update .env file with cloud database credentials
+   - Run schema.sql on cloud database
+
+□ Upload Files
+   - Frontend: Upload to web hosting or CDN
+   - Backend: Deploy to cloud server (Heroku, AWS, etc.)
+
+□ Configure Environment Variables
+   - Set environment variables on hosting platform
+   - Don't commit .env file to version control
+
+□ Test Everything
+   - Test all pages
+   - Test property search
+   - Test contact form
+   - Test property inquiries
+   - Test on mobile devices
+
+□ Setup Domain
+   - Point domain to your hosting
+   - Setup SSL certificate (HTTPS)
+
+================================================================================
+PART 9: CONTENT CHECKLIST
+================================================================================
+
+HOME PAGE:
+□ Company name and tagline
+□ Hero section text
+□ About section content
+□ Featured properties (at least 6)
+□ Testimonials (3-5)
+□ Contact information
+
+PROPERTIES PAGE:
+□ Page title and description
+□ Filter options (locations, types, status)
+□ Property listings (add via database)
+
+PROPERTY DETAIL PAGE:
+□ Detailed property information
+□ Multiple property images
+□ Property features list
+□ Contact agent form
+
+ABOUT PAGE:
+□ Company history
+□ Services offered
+□ Why choose us
+□ Team information (optional)
+□ Mission and vision
+
+CONTACT PAGE:
+□ Office address
+□ Phone number
+□ Email address
+□ Business hours (optional)
+□ Contact form
+
+FOOTER:
+□ Company information
+□ Quick links
+□ Contact details
+□ Social media links
+
+================================================================================
+PART 10: MAINTENANCE TASKS
+================================================================================
+
+REGULAR TASKS:
+□ Add new properties to database
+□ Update property status (sale/rent)
+□ Update property prices
+□ Respond to contact form inquiries
+□ Respond to property inquiries
+□ Update testimonials
+□ Update company information
+□ Backup database regularly
+
+MONTHLY TASKS:
+□ Review and update property listings
+□ Check for broken links
+□ Update contact information
+□ Review website performance
+□ Update content and images
+
+================================================================================
+QUICK REFERENCE: FILE LOCATIONS
+================================================================================
+
+Frontend Files:
+- Homepage: real-estate-website\frontend\index.html
+- Properties: real-estate-website\frontend\properties.html
+- Property Detail: real-estate-website\frontend\property-detail.html
+- About: real-estate-website\frontend\about.html
+- Contact: real-estate-website\frontend\contact.html
+- CSS: real-estate-website\frontend\css\style.css
+- JavaScript: real-estate-website\frontend\js\*.js
+
+Backend Files:
+- Server: real-estate-website\backend\server.js
+- Package: real-estate-website\backend\package.json
+- Environment: real-estate-website\backend\.env
+
+Database:
+- Schema: real-estate-website\database\schema.sql
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: Properties not loading
+SOLUTION: 
+- Check if backend server is running
+- Check API_BASE_URL in main.js
+- Check database connection in .env file
+- Check browser console for errors
+
+PROBLEM: Database connection error
+SOLUTION:
+- Verify database credentials in .env
+- Check if database is running
+- Verify database name exists
+- Check if tables are created
+
+PROBLEM: Images not showing
+SOLUTION:
+- Use full URLs for images (https://...)
+- Check image URLs are accessible
+- Verify image file formats (jpg, png)
+
+PROBLEM: Contact form not working
+SOLUTION:
+- Check if backend server is running
+- Verify API endpoint is correct
+- Check database table exists
+- Check browser console for errors
+
+================================================================================
+SUPPORT & HELP
+================================================================================
+
+For issues or questions:
+1. Check browser console (F12) for JavaScript errors
+2. Check backend server console for errors
+3. Verify all files are in correct locations
+4. Check database connection
+5. Review this guide for step-by-step instructions
+
+================================================================================
+END OF GUIDE
+================================================================================
+
+Good luck with your real estate website!
+
